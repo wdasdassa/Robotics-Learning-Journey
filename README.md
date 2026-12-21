@@ -15,4 +15,5 @@
 
 笔记中会区分资料中的结论、我自己的推导和实际运行结果，并注明资料来源及 AI 协助的部分。
 
+- 2026-12-21 · 运动规划 · [从 CAD 到焊接轨迹，哪些决定还要人来做？](motion-planning/2026-12-21-welding-planning-data-flow.md)
 - 2026-12-21 · 运动规划 · [用了现成的规划器，焊接路径规划的创新在哪里？](motion-planning/2026-12-21-welding-planning-contributions.md)
