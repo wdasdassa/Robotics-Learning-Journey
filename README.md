@@ -15,6 +15,7 @@
 
 笔记中会区分资料中的结论、我自己的推导和实际运行结果，并注明资料来源及 AI 协助的部分。
 
+- 2026-12-22 · 运动规划 · [进枪和退枪方向相反，两个安全点的偏移也要反号吗？](motion-planning/2026-12-22-retreat-offset.md)
 - 2026-12-22 · 运动规划 · [焊缝端点是实心圆还是空心圆？我怎样核对图 3 的图例](motion-planning/2026-12-22-welding-node-legend.md)
 
 - 2026-12-21 · 运动规划 · [用视觉替换 CAD 选面，哪些规划代码还能用？](motion-planning/2026-12-21-weld-segment-interface.md) · [夹具移动后的代码与路径复用](motion-planning/2026-12-21-weld-segment-interface.md#夹具移动后哪些东西还能继续用)
