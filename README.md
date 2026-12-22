@@ -15,6 +15,7 @@
 
 笔记中会区分资料中的结论、我自己的推导和实际运行结果，并注明资料来源及 AI 协助的部分。
 
+- 2026-12-22 · 运动规划 · [方向代价有跳变，机械臂就会抖动吗？](motion-planning/2026-12-22-direction-cost.md)
 - 2026-12-22 · 运动规划 · [把避障权重设为零，规划器就能穿过障碍物吗？](motion-planning/2026-12-22-obstacle-weight.md) · [间隙必须达到 5 mm，调大权重够吗？](motion-planning/2026-12-22-obstacle-weight.md#间隙必须达到-5-mm调大权重够吗)
 - 2026-12-22 · 运动规划 · [拆边后总长度没变，阶段代价一定不变吗？](motion-planning/2026-12-22-phase-boundary.md)
 - 2026-12-22 · 运动规划 · [同一条边拆成两段，路径代价会变吗？](motion-planning/2026-12-22-edge-cost.md) · [拆成三段后，为什么选路变了？](motion-planning/2026-12-22-edge-cost.md#拆成三段后为什么选路变了)
