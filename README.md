@@ -15,7 +15,7 @@
 
 笔记中会区分资料中的结论、我自己的推导和实际运行结果，并注明资料来源及 AI 协助的部分。
 
-- 2026-12-22 · 运动规划 · [两条转场路径都无碰撞，为什么我会选更长的一条？](motion-planning/2026-12-22-clearance.md)
+- 2026-12-22 · 运动规划 · [两条转场路径都无碰撞，为什么我会选更长的一条？](motion-planning/2026-12-22-clearance.md) · [同一条边，谁检查碰撞，谁计算代价？](motion-planning/2026-12-22-clearance.md#同一条边谁检查碰撞谁计算代价)
 - 2026-12-22 · 碰撞检测 · [采样间距比障碍物直径小，为什么还会漏检？](collision-detection/2026-12-22-sampling-step.md) · [已知最近距离，能保证走多远？](collision-detection/2026-12-22-sampling-step.md#已知最近距离能保证走多远)
 - 2026-12-22 · 运动规划 · [进枪和退枪方向相反，两个安全点的偏移也要反号吗？](motion-planning/2026-12-22-retreat-offset.md)
 - 2026-12-22 · 运动规划 · [焊缝端点是实心圆还是空心圆？我怎样核对图 3 的图例](motion-planning/2026-12-22-welding-node-legend.md)
