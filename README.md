@@ -15,6 +15,8 @@
 
 笔记中会区分资料中的结论、我自己的推导和实际运行结果，并注明资料来源及 AI 协助的部分。
 
+- 2026-12-22 · 运动规划 · [焊缝端点是实心圆还是空心圆？我怎样核对图 3 的图例](motion-planning/2026-12-22-welding-node-legend.md)
+
 - 2026-12-21 · 运动规划 · [用视觉替换 CAD 选面，哪些规划代码还能用？](motion-planning/2026-12-21-weld-segment-interface.md) · [夹具移动后的代码与路径复用](motion-planning/2026-12-21-weld-segment-interface.md#夹具移动后哪些东西还能继续用)
 - 2026-12-21 · 运动规划 · [从 CAD 到焊接轨迹，哪些决定还要人来做？](motion-planning/2026-12-21-welding-planning-data-flow.md)
 - 2026-12-21 · 运动规划 · [用了现成的规划器，焊接路径规划的创新在哪里？](motion-planning/2026-12-21-welding-planning-contributions.md)
