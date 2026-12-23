@@ -15,7 +15,7 @@
 
 笔记中会区分资料中的结论、我自己的推导和实际运行结果，并注明资料来源及 AI 协助的部分。
 
-- 2026-12-23 · 运动规划 · [把警戒区代价减去 5，两个边界都能接上吗？](motion-planning/2026-12-23-obstacle-boundary.md)
+- 2026-12-23 · 运动规划 · [把警戒区代价减去 5，两个边界都能接上吗？](motion-planning/2026-12-23-obstacle-boundary.md) · [把危险区抬高后，两个边界的斜率也能接上吗？](motion-planning/2026-12-23-obstacle-boundary.md#把危险区抬高后两个边界的斜率也能接上吗)
 - 2026-12-23 · 运动规划 · [转场绕障时，目标引导权重多大才会改变选路？](motion-planning/2026-12-23-global-guidance.md)
 - 2026-12-22 · 运动规划 · [方向代价有跳变，机械臂就会抖动吗？](motion-planning/2026-12-22-direction-cost.md)
 - 2026-12-22 · 运动规划 · [把避障权重设为零，规划器就能穿过障碍物吗？](motion-planning/2026-12-22-obstacle-weight.md) · [间隙必须达到 5 mm，调大权重够吗？](motion-planning/2026-12-22-obstacle-weight.md#间隙必须达到-5-mm调大权重够吗)
