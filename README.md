@@ -15,6 +15,7 @@
 
 笔记中会区分资料中的结论、我自己的推导和实际运行结果，并注明资料来源及 AI 协助的部分。
 
+- 2026-12-23 · 运动规划 · [单次成功率为 52%，重试三次能得到 90.7% 吗？](motion-planning/2026-12-23-retry-probability.md)
 - 2026-12-23 · 运动规划 · [只看成功案例的平均值，会选错规划器吗？](motion-planning/2026-12-23-successful-runs.md)
 - 2026-12-23 · 运动规划 · [一条边向目标平移 1 mm，为什么代价接近翻倍？](motion-planning/2026-12-23-edge-evaluation.md)
 - 2026-12-23 · 运动规划 · [阶段划分能接上，路径代价也一定连续吗？](motion-planning/2026-12-23-final-phase.md)
