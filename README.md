@@ -15,6 +15,7 @@
 
 笔记中会区分资料中的结论、我自己的推导和实际运行结果，并注明资料来源及 AI 协助的部分。
 
+- 2026-12-24 · 运动规划 · [轨迹偏差小于 2 mm，能说明整条机械臂都有足够间隙吗？](motion-planning/2026-12-24-execution-clearance.md)
 - 2026-12-24 · 运动规划 · [换成 BIT* 后，能说三阶段代价函数具有通用性吗？](motion-planning/2026-12-24-bit-objective.md)
 - 2026-12-24 · 运动规划 · [最多尝试三次，平均规划耗时为什么不能直接乘三？](motion-planning/2026-12-24-retry-time.md) · [执行了第二次，就一定在第二次成功吗？](motion-planning/2026-12-24-retry-time.md#执行了第二次就一定在第二次成功吗) · [四次转场怎么会调用九次规划器？](motion-planning/2026-12-24-retry-time.md#四次转场怎么会调用九次规划器)
 - 2026-12-23 · 运动规划 · [最小间隙的下四分位数提高了，能保证每条转场路径都安全吗？](motion-planning/2026-12-23-clearance-distribution.md) · [为什么换规划器也救不了这两个端点？](motion-planning/2026-12-23-clearance-distribution.md#为什么换规划器也救不了这两个端点)
