@@ -1,0 +1,4 @@
+interface:
+  display_name: "组会文献汇报"
+  short_description: "核对论文原图与数据，逐页确认文案、配图和讲稿后再制作组会课件"
+  default_prompt: "用 $lab-meeting-ppt 准备这次组会。先和我逐页确认内容、原图和讲法，整份方案确认后再制稿。"
