@@ -15,6 +15,7 @@
 
 笔记中会区分资料中的结论、我自己的推导和实际运行结果，并注明资料来源及 AI 协助的部分。
 
+- 2026-12-26 · 汇报方法 · [让工程示意图对应伪代码，逐项核对实验结果](skills/lab-meeting-ppt/references/production-review.md) · [组会技能与只读检查工具](skills/lab-meeting-ppt/SKILL.md)
 - 2026-12-25 · 汇报方法 · [先逐页确认内容和配图，再制作组会 PPT](skills/lab-meeting-ppt/SKILL.md) · Codex 技能 `$lab-meeting-ppt`
 - 2026-12-24 · 运动规划 · [焊缝间转场路径短了 20%，为什么我还要先看成功率？](motion-planning/2026-12-24-welding-transition-review.md)
 - 2026-12-24 · 运动规划 · [轨迹偏差小于 2 mm，能说明整条机械臂都有足够间隙吗？](motion-planning/2026-12-24-execution-clearance.md) · [能保证不碰撞，就能保证留够 4 mm 吗？](motion-planning/2026-12-24-execution-clearance.md#能保证不碰撞就能保证留够-4-mm-吗)

@@ -60,6 +60,8 @@ def inventory(archive, details=False):
             "pictures": [{"name": pic.get("name", ""), "description": pic.get("descr", "")}
                          for pic in page.findall(".//{*}pic/{*}nvPicPr/{*}cNvPr")],
             "tables": len(page.findall(".//{*}tbl")),
+            "charts": len(page.findall(".//{*}graphicData/{*}chart")),
+            "groups": len(page.findall(".//{*}grpSp")),
             "equations": len(page.findall(".//{*}oMath")),
             "has_notes": bool(notes),
         }
@@ -68,18 +70,48 @@ def inventory(archive, details=False):
         yield item
 
 
+def review(slides, expected):
+    """Return prompts for manual review, never a claim of visual correctness."""
+    hints = []
+    if expected is not None and len(slides) != expected:
+        hints.append({"expected": expected, "actual": len(slides), "check": "page_count"})
+    for slide in slides:
+        checks = []
+        if slide["hidden"]:
+            checks.append("hidden_slide")
+        if not slide["has_notes"]:
+            checks.append("missing_notes")
+        if any(re.search(r"[？?]", line) for line in slide["text"]):
+            checks.append("question_mark_in_slide_text")
+        if checks:
+            hints.append({"slide": slide["number"], "check": checks})
+    return hints
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
     parser.add_argument("--details", action="store_true", help="Include text and speaker notes")
+    parser.add_argument("--review", action="store_true", help="Flag page count, hidden pages, absent notes and question marks")
+    parser.add_argument("--expected-pages", type=int, help="Compare with the agreed slide count")
     args = parser.parse_args()
+    if args.expected_pages is not None and args.expected_pages < 1:
+        parser.error("--expected-pages must be positive")
     digest = hashlib.sha256()
     with args.file.open("rb") as stream:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(block)
         with ZipFile(stream) as archive:
-            slides = list(inventory(archive, args.details))
-    print(json.dumps({"sha256": digest.hexdigest(), "slides": slides}, ensure_ascii=False, indent=2))
+            check = args.review or args.expected_pages is not None
+            slides = list(inventory(archive, args.details or check))
+    report = {"sha256": digest.hexdigest(), "slides": slides}
+    if check:
+        report["review"] = review(slides, args.expected_pages)
+        if not args.details:
+            for slide in slides:
+                slide.pop("text")
+                slide.pop("notes")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
