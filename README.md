@@ -15,6 +15,7 @@
 
 笔记中会区分资料中的结论、我自己的推导和实际运行结果，并注明资料来源及 AI 协助的部分。
 
+- 2026-12-26 · 汇报方法 · [公式、图中变量和讲稿统一使用 LaTeX](skills/lab-meeting-ppt/references/production-review.md#数学排版与复核)
 - 2026-12-26 · 汇报方法 · [让工程示意图对应伪代码，逐项核对实验结果](skills/lab-meeting-ppt/references/production-review.md) · [组会技能与只读检查工具](skills/lab-meeting-ppt/SKILL.md)
 - 2026-12-25 · 汇报方法 · [先逐页确认内容和配图，再制作组会 PPT](skills/lab-meeting-ppt/SKILL.md) · Codex 技能 `$lab-meeting-ppt`
 - 2026-12-24 · 运动规划 · [焊缝间转场路径短了 20%，为什么我还要先看成功率？](motion-planning/2026-12-24-welding-transition-review.md)

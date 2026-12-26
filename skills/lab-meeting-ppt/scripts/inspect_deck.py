@@ -34,6 +34,28 @@ def placeholder(shape):
     return ph.get("type", "") if ph is not None else ""
 
 
+def math_review(root):
+    """Look only at ordinary drawing runs. Do not report native math as raw text."""
+    drawing = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+    pattern = r"[₀-₉ᵢᵣₐₑₒₓα-ω≤≥∑∏√∫]|[A-Za-z]_[A-Za-z0-9{]|\\(?:frac|sqrt|mathrm|theta|begin)\b"
+    # A PowerPoint round trip can also store a down-level plain-text copy.
+    # Ignore it only where the corresponding primary branch has native math.
+    legacy = set()
+    for block in root.findall(".//{*}AlternateContent"):
+        if block.find("./{*}Choice//{*}oMath") is not None:
+            legacy.update(block.findall("./{*}Fallback//" + drawing + "r"))
+    for run in root.iter(drawing + "r"):
+        if run in legacy:
+            continue
+        value = run.findtext(drawing + "t") or ""
+        attrs = run.find(drawing + "rPr")
+        if attrs is not None and attrs.get("baseline", "0") != "0" and value.strip():
+            return True
+        if re.search(pattern, value) and not re.search(r"https?://", value):
+            return True
+    return False
+
+
 def inventory(archive, details=False):
     part = "ppt/presentation.xml"
     root = ET.fromstring(archive.read(part))
@@ -48,9 +70,13 @@ def inventory(archive, details=False):
         body = list(paragraphs(page))
         fallback = [p for p in body if not re.fullmatch(r"[0-9. /]+", p)]
         notes = []
+        note_math_count = 0
+        note_math_hint = False
         for ref in relationships(archive, path).values():
             if ref.startswith("ppt/notesSlides/") and ref.endswith(".xml"):
                 doc = ET.fromstring(archive.read(ref))
+                note_math_count = len(doc.findall(".//{*}oMath"))
+                note_math_hint = math_review(doc)
                 notes = [p for s in doc.findall(".//{*}sp") if placeholder(s) == "body"
                          for p in paragraphs(s)]
                 break
@@ -63,6 +89,9 @@ def inventory(archive, details=False):
             "charts": len(page.findall(".//{*}graphicData/{*}chart")),
             "groups": len(page.findall(".//{*}grpSp")),
             "equations": len(page.findall(".//{*}oMath")),
+            "notes_equations": note_math_count,
+            "check_math_text": math_review(page),
+            "check_notes_math_text": note_math_hint,
             "has_notes": bool(notes),
         }
         if details:
@@ -81,6 +110,10 @@ def review(slides, expected):
             checks.append("hidden_slide")
         if not slide["has_notes"]:
             checks.append("missing_notes")
+        if slide["check_math_text"]:
+            checks.append("possible_plain_math")
+        if slide["check_notes_math_text"]:
+            checks.append("possible_plain_math_in_notes")
         if any(re.search(r"[？?]", line) for line in slide["text"]):
             checks.append("question_mark_in_slide_text")
         if checks:
